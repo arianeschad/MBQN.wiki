@@ -106,8 +106,11 @@ Other data examples are
   mtx <- out$mtx
 
   # filter for potential contaminants and identified only by site features
-  mtx <- mtx[!out$ixs,]
-  featureAnnotations <- featureAnnotations[!out$ixs,]
+  out <- out[!rowData(out)[["ixs"]],] 
+
+  # extract data and feature annotation
+  mtx <- assays(out)[["data"]]
+  featureAnnotations <- rowData(out)
 
   low_thr <- 0.5
   ylim <- NULL
