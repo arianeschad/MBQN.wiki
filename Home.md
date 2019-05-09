@@ -204,11 +204,6 @@ must be first downloaded from PRIDE, e.g. with `MBQN:::get_pxdfile()` to
 a user-specified directory or you can directly download the data by
 running `mbqnExample()` to currentdir/PXDxxx.
 
-## Figures
-
-Figures created with MBQN are saved as pdf in the current working
-directory.
-
 ## Documentation
 
 To view the documentation for MBQN, type in R:
@@ -216,9 +211,6 @@ To view the documentation for MBQN, type in R:
 ``` r
 ??MBQN
 ```
-
-## Example workflow
-
 
 ## References
 
