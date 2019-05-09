@@ -29,8 +29,8 @@ normalization or mean-balanced quantile normalization to a matrix.
 normalization only to selected nearly rank invariant and rank invariant
 features, specified by a threshold or manually. The input matrix may
 contain NAs. To run one of these functions you will need to provide an
-input matrix similar to the data matrix in `mbqnDemo()` or
-`mbqnExample()`. The argument `FUN` is used to select between classical
+input matrix similar to the data matrix in `mbqnDemo()`. 
+The argument `FUN` is used to select between classical
 quantile normalization (default), and mean or median balanced quantile
 normalization. The function `mbqnCheckSaturation()` can be used to check
 a data matrix for rank or nearly rank invariant features. It provides a
@@ -86,9 +86,117 @@ identifies RI/NRI features, and give graphical output. One can choose
 between four data sets. By default data files are stored in the current
 working directory currentdir/PXDxxx.
 
+## Example with data from the PRIDE repository
+
+The following example illustrates normalization of LFQ intensity data from the PRIDE repository.
+For illustration purpose, we use the data set "PXD001584" (file size 10.8 MB)
+
+Other data examples are
+*  "PXD005138" - contains one RI feature (file size 7440.6 MB) 
+*  "PXD005861" - contains one RI feature (file size 334.7 MB) 
+*  "PXD006617" - contains one RI feature (file size 290.8 MB) 
+
 ``` r
-## Normalize LFQ intensity data from the PRIDE repository
-mbqnExample(which.example = 1)
+  pxd_id <- "PXD001584"   
+  
+  # Load file
+  out <- mbqnLoadFile(pxd_id, source.path = source.path, file.pattern = "proteinGroups.txt")
+  featureAnnotations <- out$featureAnnotations
+  mtx <- out$mtx
+
+  # filter for potential contaminants and identified only by site features
+  mtx <- mtx[!out$ixs,]
+  featureAnnotations <- featureAnnotations[!out$ixs,]
+
+  low_thr <- 0.5
+  ylim <- NULL
+  ix <- seq_len(ncol(mtx))
+
+  ix <- c(1:9,19:27)
+  mtx <- mtx[,ix]
+  ylim.qn <- ylim <- c(22.5,36)
+
+  ####################################################################################
+  res <- mbqnPlotAll(mtx,
+                     FUN = median,
+                     low_thr = low_thr,
+                     las = 2,
+                     type = "l",
+                     feature_index = NULL,
+                     show_nri_only = TRUE,
+                     axis.cex = 0.5,
+                     y.intersp= 0.5)
+  dev.off()
+
+  # get protein name of strongest nri/ri feature
+  nri_max <- as.numeric(names(which.max(res$nri)))
+  #featureAnnotations$proteinDescription[nri_max]
+  #featureAnnotations$proteinName[nri_max]
+  #featureAnnotations$nbPeptides[nri_max]
+
+  df <- lapply(seq_len(ncol(featureAnnotations)),function(j) featureAnnotations[[j]][[nri_max]])
+  names(df)<- names(featureAnnotations)
+
+  # truncate long name strings
+  df$proteinName <-  paste(strtrim(df$proteinName,80),"...")
+  df$proteinDescription <- paste(strtrim(df$proteinDescription,80),"...")
+
+  colnames(mtx) <- gsub("LFQ intensity","",colnames(mtx))
+  mbqn.mtx <- mbqn(mtx,FUN = median)
+  qn.mtx <- mbqn(mtx,FUN = NULL)
+
+  # Boxplot of QN intensity features, highlight RI/NRI Features
+  if(length(ylim)==0) {
+    ylim <- c(floor(min(range(mbqn.mtx, na.rm = TRUE))),ceiling(max(range(mbqn.mtx, na.rm = TRUE))))
+    ylim.qn <- c(floor(min(range(qn.mtx, na.rm = TRUE))),ceiling(max(range(mbqn.mtx, na.rm = TRUE))))
+  }
+  #colnames(qn.mtx) <- colnames(mbqn.mtx) <- ix
+
+  plot.new()
+  frame()
+  mbqnBoxplot(mtx = qn.mtx,main = paste("QN"),
+              ylab = "LFQ intensity",
+              ylim = ylim, xlab = "",las =2,
+              irow = c(as.numeric(names(res$nri))), y.intersp = 0.5)
+
+  plot.new()
+  frame()
+  
+  # select a qn feature:
+  is.full.feature <- which((apply(is.na(mtx),1,sum))==0)[1]
+  df <- data.frame(QN.feature = qn.mtx[is.full.feature,])
+  names(df) <- paste("QN feature", is.full.feature)
+  mbqnBoxplot(mtx = mbqn.mtx,main = "MBQN with QN-feature",
+              irow = c(as.numeric(names(res$nri)),is.full.feature),
+              xlab= "", las =2,
+              ylab = "LFQ intensity",
+              vals = df,
+              ylim = ylim, y.intersp = 0.5)
+  
+  # QN of data and balance only NRI/RI features
+  dev.off()
+  plot.new()
+  frame()
+  par(mfrow = c(1,1))
+
+  df <- data.frame(qn.mtx[as.numeric(names(res$nri)),])
+  if(ncol(df)==1) df <- t(df)
+  rownames(df) <- paste("QN feature",names(res$nri))
+  df2 <- data.frame(mtx[as.numeric(names(res$nri)),])
+  if(ncol(df2)==1) df2 <- t(df2)
+  rownames(df2) <- paste("unnormal. feature",names(res$nri))
+  colnames(df) <- colnames(df2)
+  df <- rbind(df,df2)
+  df <- as.data.frame(t(df))
+
+  mtx.nri <- mbqnNRI(mtx,FUN = median,low_thr = 0.5, verbose = FALSE)
+  mbqnBoxplot(mtx = mtx.nri,
+              irow = as.numeric(names(res$nri)),
+              ylim = ylim.qn, xlab= "", las=2,
+              ylab = "LFQ intensity",
+              vals = df,lwd = 1.,
+              main = "QN with RI/NRI balanced",
+              cex.axis = 1, cex.lab = .9, cex = .9, y.intersp = 0.5)
 ```
 
 In order to run `mbqnExample()`, the respective proteinGroups.txt file
