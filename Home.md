@@ -100,6 +100,7 @@ Other data examples are
   pxd_id <- "PXD001584"   
   
   # Load file
+  # Load file
   out <- mbqnLoadFile(pxd_id, source.path = source.path, file.pattern = "proteinGroups.txt")
   featureAnnotations <- out$featureAnnotations
   mtx <- out$mtx
