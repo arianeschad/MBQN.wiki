@@ -97,6 +97,7 @@ Other data examples are
 *  "PXD006617" - contains one RI feature (file size 290.8 MB) 
 
 ``` r
+  library("SummarizedExperiment")
   pxd_id <- "PXD001584"   
   
   # Load file
