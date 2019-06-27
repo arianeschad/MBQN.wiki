@@ -54,8 +54,10 @@ mtx <- mbqnSimuDistortion(mtx)$x.mod
 ``` r
 mbqnBoxplot(mtx, irow = 1, main = "unnormalized")
 ```
+![Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!](https://github.com/arianeschad/MBQN/blob/master/README-figure1-1.png?raw=true)
 
-<img src="README-figure1-1.png" title="Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!" alt="Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!" style="display: block; margin: auto;" />
+Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!
+
 <br /> Apply check for rank invariant (RI) or nearly rank invariant
 (NRI) features to the data matrix and visualize result:
 
@@ -68,7 +70,11 @@ ri.obj <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
 mbqnPlotRI(ri.obj)
 ```
 
-<img src="README-figure2-1.png" title="Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples." alt="Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples." style="display: block; margin: auto;" />
+![Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.](https://github.com/arianeschad/MBQN/blob/master/README-figure2-1.png?raw=true)
+
+Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.
+
+
 <br /> Apply quantile normalization with and without balancing the RI
 feature and compare the intensity features:
 
@@ -78,15 +84,16 @@ mtx.qn <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
 mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,]), main = "normalized")
 ```
 
-<img src="README-figure3-1.png" title="Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!" alt="Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!" style="display: block; margin: auto;" />
+![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/arianeschad/MBQN/blob/master/README-figure3-1.png?raw=true)
+
+Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
+
 
 <br /><br /> <br /><br /> Example 2: This example downloads an LFQ
 intensity dataset from the PRIDE repository, normalizes the data,
 identifies RI/NRI features, and give graphical output. One can choose
 between four data sets. By default data files are stored in the current
 working directory currentdir/PXDxxx.
-
-## Example with data from the PRIDE repository
 
 The following example illustrates normalization of LFQ intensity data from the PRIDE repository.
 For illustration purpose, we use the data set "PXD001584" (file size 10.8 MB)
@@ -100,7 +107,9 @@ Other data examples are
   library("SummarizedExperiment")
   pxd_id <- "PXD001584"   
   
-  # Load file
+  # Download file from PRIDE to currentdir/PXDxxx
+  getPXDfile(pxd_id)
+
   # Load file
   out <- mbqnLoadFile(pxd_id, file.pattern = "proteinGroups.txt")
   featureAnnotations <- out$featureAnnotations
@@ -203,11 +212,6 @@ Other data examples are
               main = "QN with RI/NRI balanced",
               cex.axis = 1, cex.lab = .9, cex = .9, y.intersp = 0.5)
 ```
-
-In order to run `mbqnExample()`, the respective proteinGroups.txt file
-must be first downloaded from PRIDE, e.g. with `MBQN:::get_pxdfile()` to
-a user-specified directory or you can directly download the data by
-running `mbqnExample()` to currentdir/PXDxxx.
 
 ## Documentation
 
