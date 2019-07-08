@@ -25,15 +25,16 @@ Installation is decribed at the start page of this github repository:<br/>
 
 The package provides two basic functions: `mbqn()` applies quantile
 normalization or mean-balanced quantile normalization to a matrix.
-`mbqnNRI()` applies quantile normalization and mean balanced quantile
+`mbqnNRI()` applies quantile normalization and mean/median balanced quantile
 normalization only to selected nearly rank invariant and rank invariant
 features, specified by a threshold or manually. The input matrix may
 contain NAs. To run one of these functions you will need to provide an
 input matrix similar to the data matrix in `mbqnDemo()`. 
 The argument `FUN` is used to select between classical
 quantile normalization (default), and mean or median balanced quantile
-normalization. The function `mbqnCheckSaturation()` can be used to check
-a data matrix for rank or nearly rank invariant features. It provides a
+normalization. The functions `mbqnGetNRIfeatures()` 
+and `mbqnPlotRI()`can be used to check
+a data matrix for rank or nearly rank invariant features. They provide a
 list of potential RI/NRI features, a rank invariance frequency, and a
 graphical output.
 
