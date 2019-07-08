@@ -68,6 +68,7 @@ ri.obj <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
 ```
 
 ``` r
+plot.new()
 mbqnPlotRI(ri.obj)
 ```
 
@@ -80,6 +81,7 @@ Fig. 2 Correctly detected and identified RI feature with a data coverage of 100%
 feature and compare the intensity features:
 
 ``` r
+plot.new()
 mtx.norm <- mbqnNRI(x = mtx, FUN = median, verbose = FALSE) # mbqn
 mtx.qn <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
 mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,]), main = "normalized")
