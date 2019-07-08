@@ -113,8 +113,6 @@ Other data examples are
 
   # Load file
   out <- mbqnLoadFile(pxd_id, file.pattern = "proteinGroups.txt")
-  featureAnnotations <- out$featureAnnotations
-  mtx <- out$mtx
 
   # filter for potential contaminants and identified only by site features
   out <- out[!rowData(out)[["ixs"]],] 
