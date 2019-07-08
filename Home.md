@@ -21,7 +21,7 @@ Installation is decribed at the start page of this github repository:<br/>
 <https://github.com/arianeschad/MBQN>,
 <br/>
 
-## Basic Usage
+## Usage
 
 The package provides two basic functions: `mbqn()` applies quantile
 normalization or mean-balanced quantile normalization to a matrix.
