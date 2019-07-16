@@ -56,7 +56,7 @@ mtx <- mbqnSimuDistortion(mtx)$x.mod
 plot.new()
 mbqnBoxplot(mtx, irow = 1, main = "unnormalized")
 ```
-![Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!](https://github.com/arianeschad/MBQN/blob/master/README-figure1-1.png?raw=true)
+![Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!](https://github.com/kreutz-lab/MBQN_figures/README-figure1-1.png?raw=true)
 
 Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!
 
@@ -73,7 +73,7 @@ plot.new()
 mbqnPlotRI(ri.obj)
 ```
 
-![Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.](https://github.com/arianeschad/MBQN/blob/master/README-figure2-1.png?raw=true)
+![Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.](https://github.com/kreutz-lab/MBQN_figures/README-figure2-1.png?raw=true)
 
 Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.
 
@@ -88,7 +88,7 @@ mtx.qn <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
 mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,]), main = "normalized")
 ```
 
-![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/arianeschad/MBQN/blob/master/README-figure3-1.png?raw=true)
+![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/README-figure3-1.png?raw=true)
 
 Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
 
