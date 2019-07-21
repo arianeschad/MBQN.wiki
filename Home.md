@@ -263,7 +263,7 @@ Fig. 12
 ``` r
 if (ttest.res$p.value<0.05)
     message("H0 (=equal mean) is rejected!")
-
+# H0 (=equal mean) is rejected!
 
 # print(mtx2$x.mod)
 # print(mtx2$mx.offset)
