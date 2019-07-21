@@ -10,7 +10,7 @@ with intensity values biased by global, columnwise distortions of
 intensity mean and scale. The modification balances the mean intensity
 of features (rows) which are rank invariant (RI) or nearly rank
 invariant (NRI) across samples (columns) before quantile normalization
-(MBQN) \[1\]. This helps to prevent an over-correction of the intensity
+\[1\]. This helps to prevent an over-correction of the intensity
 profiles of RI and NRI features by classical QN and therefore supports
 the reduction of systematics in downstream analyses. Additional package
 functions help to detect, identify, and visualize potential RI or NRI
@@ -23,20 +23,11 @@ Installation is decribed at the start page of this github repository:<br/>
 
 ## Usage
 
-The package provides two basic functions: `mbqn()` applies quantile
-normalization or mean-balanced quantile normalization to a matrix.
+The package provides two basic functions: `mbqn()` applies QN or mean-balanced quantile normalization (MBQN) to a matrix.
 `mbqnNRI()` applies quantile normalization and mean/median balanced quantile
-normalization only to selected nearly rank invariant and rank invariant
-features, specified by a threshold or manually. The input matrix may
-contain NAs. To run one of these functions you will need to provide an
-input matrix similar to the data matrix in `mbqnDemo()`. 
-The argument `FUN` is used to select between classical
-quantile normalization (default), and mean or median balanced quantile
-normalization. The functions `mbqnGetNRIfeatures()` 
-and `mbqnPlotRI()`can be used to check
-a data matrix for rank or nearly rank invariant features. They provide a
-list of potential RI/NRI features, a rank invariance frequency, and a
-graphical output.
+normalization only to selected NRI and RI features, specified by a threshold or manually. The input matrix may
+contain NAs. To run one of these functions you will need to provide an input matrix (see Examples). 
+The argument `FUN` is used to select between classical quantile normalization (default), and mean or median balanced quantile normalization. The functions `mbqnGetNRIfeatures()` and `mbqnPlotRI()`can be used to check a data matrix for RI or NRI features. They provide a list of potential RI/NRI features, a rank invariance frequency, and a graphical output.
 
 ## Examples
 
