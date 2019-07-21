@@ -10,7 +10,7 @@ with intensity values biased by global, columnwise distortions of
 intensity mean and scale. The modification balances the mean intensity
 of features (rows) which are rank invariant (RI) or nearly rank
 invariant (NRI) across samples (columns) before quantile normalization
-\[1\]. This helps to prevent an over-correction of the intensity
+(MBQN) \[1\]. This helps to prevent an over-correction of the intensity
 profiles of RI and NRI features by classical QN and therefore supports
 the reduction of systematics in downstream analyses. Additional package
 functions help to detect, identify, and visualize potential RI or NRI
@@ -60,8 +60,7 @@ mbqnBoxplot(mtx, irow = 1, main = "unnormalized")
 
 Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!
 
-<br /> Apply check for rank invariant (RI) or nearly rank invariant
-(NRI) features to the data matrix and visualize result:
+<br /> Apply check for RI or NRI features to the data matrix and visualize result:
 
 ``` r
 ri.obj <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
@@ -78,8 +77,7 @@ mbqnPlotRI(ri.obj)
 Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.
 
 
-<br /> Apply quantile normalization with and without balancing the RI
-feature and compare the intensity features:
+<br /> Apply QN with and without balancing the RI feature and compare the intensity features:
 
 ``` r
 plot.new()
@@ -88,9 +86,9 @@ mtx.qn <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
 mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,]), main = "normalized")
 ```
 
-![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
+![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
 
-Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
+Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
 
 <br /><br />  **Example 2:** Visualize  the effect of normalization on
 rank mixing and rank invariant intensity features by comparing the intensity distribution of unnormalized, quantile and mean/median-balanced quantile normalized data on a matrix where rows represent features, e.g. of protein abundances/intensities, and columns represent samples. 
@@ -102,19 +100,22 @@ set.seed(1234)
 mtx <- mbqnSimuData("omics.dep") 
 # Alternatively: mtx <- matrix(
 #            c(5,2,3,NA,2,4,1,4,2,3,1,4,6,NA,1,3,NA,1,4,3,NA,1,2,3),ncol=4)
+```
+Perform QN, median-balanced QN, and QN with median balanced NRI feature.
 
-# perform qn, median balanced qn, and qn with median balanced nri feature
+``` r
 qn_mtx <- mbqn(mtx,FUN=NULL, verbose = FALSE)
 mbqn_mtx <- mbqn(mtx,FUN = "median", verbose = FALSE)
 qn_nri_mtx <- mbqnNRI(mtx,FUN = "median", low_thr = 0.5, verbose = FALSE)
-
-# check saturation i.e. for rank invariance
+```
+Check saturation i.e. for rank invariance.
+``` r
 res <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
 
-ylim <- range(mtx, na.rm =TRUE)
 ```
+Create a boxplot for QN data with NRI features median balanced.
 ``` r
-# create a boxplot for qn-data with nri features median balanced
+ylim <- range(mtx, na.rm =TRUE)
 plot.new()
 mbqnBoxplot(qn_nri_mtx, irow = res$ip,
             add.leg = TRUE, main ="QN data with MBQN NRI feature",
@@ -136,8 +137,9 @@ mbqnBoxplot(mtx,
 ![Fig. 5 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_2.png?raw=true)
 
 Fig. 5 
+
+Create a boxplot for QN data.
 ``` r
-# create a boxplot for qn-data
 plot.new()
 mbqnBoxplot(qn_mtx, irow = res$ip,
             add.leg = FALSE, main = "QN data",
@@ -148,8 +150,9 @@ mbqnBoxplot(qn_mtx, irow = res$ip,
 ![Fig. 6 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_3.png?raw=true)
 
 Fig. 6 
+
+Create a boxplot for MBQN data.
 ``` r
-# create a boxplot for mbqn-data
 plot.new()
 mbqnBoxplot(mbqn_mtx,
             add.leg = FALSE, main = "MBQN data",
@@ -183,8 +186,9 @@ qn.mtx = mbqn(mtx.mod,verbose = FALSE)
 
 mbqn.mtx = mbqn(mtx.mod, FUN = "mean",verbose = FALSE)
 mbqn.feature1 = mbqn(mtx.mod, FUN = "mean",verbose = FALSE)[1,]
-
-# Apply t-test:
+```
+Apply t-test:
+``` r
 # undistorted feature
 ttest.res0 <- t.test(feature1[seq_len(9)], feature1[c(10:18)],
                     var.equal =TRUE)
@@ -194,9 +198,8 @@ ttest.res1 <- t.test(feature1mod[seq_len(9)], feature1mod[c(10:18)],
 # mbqn normalized distorted feature
 ttest.res <- t.test(mbqn.feature1[seq_len(9)], mbqn.feature1[c(10:18)],
                     var.equal =TRUE)
-
-# compare qn, mbqn and original feature
 ```
+Compare QN, MBQN and original feature.
 ``` r
 plot.new()
 mbqnBoxplot(mtx,ylim = c(25,36),
@@ -273,9 +276,9 @@ if (ttest.res$p.value<0.05)
 # print(mtx2$x.mod)
 # print(mtx2$mx.offset)
 # print(mtx2$mx.scale)
-# print(paste("ttest.undistorted =",ttest.res0)) 
-# print(paste("ttest.distorted =", ttest.res1))
-# print(paste("ttest.mbqndistorted =", ttest.res))
+print(paste("ttest.undistorted =",ttest.res0)) 
+print(paste("ttest.distorted =", ttest.res1))
+print(paste("ttest.mbqndistorted =", ttest.res))
 ```
 
 <br /><br />  **Example 4:** This example downloads an LFQ
