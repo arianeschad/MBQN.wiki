@@ -300,7 +300,7 @@ res <- mbqnPlotAll(mtx,
                    show_nri_only = TRUE,
                    axis.cex = 0.5,
                    y.intersp= 0.5)
-dev.off()
+# dev.off()
 
 # get protein name of strongest nri/ri feature
 nri_max <- as.numeric(names(which.max(res$nri)))
@@ -327,7 +327,6 @@ if(length(ylim)==0) {
 #colnames(qn.mtx) <- colnames(mbqn.mtx) <- ix
 
 plot.new()
-frame()
 mbqnBoxplot(mtx = qn.mtx,main = paste("QN"),
             ylab = "LFQ intensity",
             ylim = ylim, xlab = "",las =2,
@@ -348,10 +347,11 @@ mbqnBoxplot(mtx = mbqn.mtx,main = "MBQN with QN-feature",
             vals = df,
             ylim = ylim, y.intersp = 0.5)
 
-# QN of data and balance only NRI/RI features
-dev.off()
+
+# dev.off()
 ```
 ``` r
+# QN of data and balance only NRI/RI features
 plot.new()
 df <- data.frame(qn.mtx[as.numeric(names(res$nri)),])
 if(ncol(df)==1) df <- t(df)
