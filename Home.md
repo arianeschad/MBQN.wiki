@@ -56,7 +56,7 @@ mtx <- mbqnSimuDistortion(mtx)$x.mod
 plot.new()
 mbqnBoxplot(mtx, irow = 1, main = "unnormalized")
 ```
-![Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!](https://github.com/kreutz-lab/MBQN_figures/blob/master/README-figure1-1.png?raw=true)
+![Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_1.pdf?raw=true)
 
 Fig. 1 Boxplot of the unnormalized, distorted intensity data matrix. The first feature is an RI feature (red line). It has maximum intensity for each sample!
 
