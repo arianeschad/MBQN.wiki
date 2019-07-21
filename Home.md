@@ -111,9 +111,9 @@ qn_nri_mtx <- mbqnNRI(mtx,FUN = "median", low_thr = 0.5, verbose = FALSE)
 Check saturation i.e. for rank invariance.
 ``` r
 res <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
-
+# Maximum frequency of RI/NRI feature(s):  100 %
 ```
-Create a boxplot for QN data with NRI features median balanced.
+QN data with NRI features median balanced:
 ``` r
 ylim <- range(mtx, na.rm =TRUE)
 plot.new()
@@ -126,6 +126,7 @@ mbqnBoxplot(qn_nri_mtx, irow = res$ip,
 ![Fig. 4 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_1.png?raw=true)
 
 Fig. 4 
+Original data:
 ``` r
 plot.new()
 mbqnBoxplot(mtx,
@@ -138,7 +139,7 @@ mbqnBoxplot(mtx,
 
 Fig. 5 
 
-Create a boxplot for QN data.
+QN data:
 ``` r
 plot.new()
 mbqnBoxplot(qn_mtx, irow = res$ip,
@@ -151,7 +152,7 @@ mbqnBoxplot(qn_mtx, irow = res$ip,
 
 Fig. 6 
 
-Create a boxplot for MBQN data.
+MBQN data:
 ``` r
 plot.new()
 mbqnBoxplot(mbqn_mtx,
@@ -277,8 +278,42 @@ if (ttest.res$p.value<0.05)
 # print(mtx2$mx.offset)
 # print(mtx2$mx.scale)
 print(paste("ttest.undistorted =",ttest.res0)) 
+#[1] "ttest.undistorted = c(t = 10.0729609396921)"                                         
+#[2] "ttest.undistorted = c(df = 16)"                                                      
+#[3] "ttest.undistorted = 2.48237068197741e-08"                                            
+#[4] "ttest.undistorted = c(0.0715256392245863, 0.109656286984875)"                        
+#[5] "ttest.undistorted = c(`mean of x` = 34.6978790054118, `mean of y` = 34.607288042307)"
+#[6] "ttest.undistorted = c(`difference in means` = 0)"                                    
+#[7] "ttest.undistorted = 0.00899347904227051"                                             
+#[8] "ttest.undistorted = two.sided"                                                       
+#[9] "ttest.undistorted =  Two Sample t-test"                                              
+#[10] "ttest.undistorted = feature1[seq_len(9)] and feature1[c(10:18)]"  
+
+
 print(paste("ttest.distorted =", ttest.res1))
+# [1] "ttest.distorted = c(t = -0.00510882259762921)"                                      
+# [2] "ttest.distorted = c(df = 16)"                                                       
+# [3] "ttest.distorted = 0.995986923648603"                                                
+# [4] "ttest.distorted = c(-0.877522816321726, 0.873303448226306)"                         
+# [5] "ttest.distorted = c(`mean of x` = 36.1994057861729, `mean of y` = 36.2015154702206)"
+# [6] "ttest.distorted = c(`difference in means` = 0)"                                     
+# [7] "ttest.distorted = 0.412949169283929"                                                
+# [8] "ttest.distorted = two.sided"                                                        
+# [9] "ttest.distorted =  Two Sample t-test"                                               
+# [10] "ttest.distorted = feature1mod[seq_len(9)] and feature1mod[c(10:18)]"  
+
+
 print(paste("ttest.mbqndistorted =", ttest.res))
+# [1] "ttest.mbqndistorted = c(t = 5.61617252905213)"                                          
+# [2] "ttest.mbqndistorted = c(df = 16)"                                                       
+# [3] "ttest.mbqndistorted = 3.86388948816137e-05"                                             
+# [4] "ttest.mbqndistorted = c(0.0534488302470274, 0.118264504238475)"                         
+# [5] "ttest.mbqndistorted = c(`mean of x` = 36.2430019696062, `mean of y` = 36.1571453023635)"
+# [6] "ttest.mbqndistorted = c(`difference in means` = 0)"                                     
+# [7] "ttest.mbqndistorted = 0.0152873984548409"                                               
+# [8] "ttest.mbqndistorted = two.sided"                                                        
+# [9] "ttest.mbqndistorted =  Two Sample t-test"                                               
+#[10] "ttest.mbqndistorted = mbqn.feature1[seq_len(9)] and mbqn.feature1[c(10:18)]"  
 ```
 
 <br /><br />  **Example 4:** This example downloads an LFQ
