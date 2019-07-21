@@ -300,6 +300,8 @@ res <- mbqnPlotAll(mtx,
                    show_nri_only = TRUE,
                    axis.cex = 0.5,
                    y.intersp= 0.5)
+```
+``` r
 # dev.off()
 
 # get protein name of strongest nri/ri feature
