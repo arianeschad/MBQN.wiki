@@ -73,7 +73,7 @@ plot.new()
 mbqnPlotRI(ri.obj)
 ```
 
-![Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.](https://github.com/kreutz-lab/MBQN_figures/blob/master/README-figure2-1.png?raw=true)
+![Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_2.png?raw=true)
 
 Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.
 
@@ -88,7 +88,7 @@ mtx.qn <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
 mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,]), main = "normalized")
 ```
 
-![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/README-figure3-1.png?raw=true)
+![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
 
 Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
 
@@ -122,6 +122,9 @@ mbqnBoxplot(qn_nri_mtx, irow = res$ip,
             cex = 1.2,
             ylim = ylim)
 ```
+![Fig. 4 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_1.png?raw=true)
+
+Fig. 4 
 ``` r
 plot.new()
 mbqnBoxplot(mtx,
@@ -130,6 +133,9 @@ mbqnBoxplot(mtx,
             cex = 1.2,
             ylim = ylim)
 ```
+![Fig. 5 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_2.png?raw=true)
+
+Fig. 5 
 ``` r
 # create a boxplot for qn-data
 plot.new()
@@ -139,6 +145,9 @@ mbqnBoxplot(qn_mtx, irow = res$ip,
             cex = 1.2,
             ylim = ylim)
 ```
+![Fig. 6 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_3.png?raw=true)
+
+Fig. 6 
 ``` r
 # create a boxplot for mbqn-data
 plot.new()
@@ -148,6 +157,9 @@ mbqnBoxplot(mbqn_mtx,
             cex = 1.2,
             ylim = ylim)
 ```
+![Fig. 7 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_4.png?raw=true)
+
+Fig. 7 
 <br /><br /> **Example 3:** Apply a two-sided t-test before and after application
 of different normalizations to a simulated, differentially expressed and
 distorted RI feature. The feature is obtained from a simulated dataset
@@ -193,6 +205,9 @@ mbqnBoxplot(mtx,ylim = c(25,36),
             y.intersp= 1.5,
             main = "Undistorted data")
 ```
+![Fig. 8 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_1.png?raw=true)
+
+Fig. 8 
 ``` r
 plot.new()
 mbqnBoxplot(mtx.mod,ylim = c(25,39),
@@ -201,6 +216,9 @@ mbqnBoxplot(mtx.mod,ylim = c(25,39),
             y.intersp= 1.5,
             main = "Distorted data")
 ```
+![Fig. 9 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_2.png?raw=true)
+
+Fig. 9 
 ``` r
 plot.new()
 mbqnBoxplot(qn.mtx,ylim = c(25,36),
@@ -209,6 +227,9 @@ mbqnBoxplot(qn.mtx,ylim = c(25,36),
             y.intersp= 1.5,
             main = "QN data")
 ```
+![Fig. 10 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_3.png?raw=true)
+
+Fig. 10 
 ``` r
 plot.new()
 mbqnBoxplot(mbqn.mtx,ylim = c(25,36),
@@ -217,6 +238,9 @@ mbqnBoxplot(mbqn.mtx,ylim = c(25,36),
             y.intersp= 1.5,
             main = "MBQN data")
 ```
+![Fig. 11 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_4.png?raw=true)
+
+Fig. 11 
 ``` r
 plot.new()
 matplot(t(rbind(feature1 = feature1,
@@ -238,6 +262,9 @@ legend(x = .1, y = 34.6,
             "\np-value (t-test, mbqn) =", round(ttest.res$p.value,4)),
         bty = "n", x.intersp = 0)
 ```
+![Fig. 12 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_5.png?raw=true)
+
+Fig. 12 
 ``` r
 if (ttest.res$p.value<0.05)
     message("H0 (=equal mean) is rejected!")
@@ -301,6 +328,9 @@ res <- mbqnPlotAll(mtx,
                    axis.cex = 0.5,
                    y.intersp= 0.5)
 ```
+![Fig. 13 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_1.png?raw=true)
+
+Fig. 13 
 ``` r
 # dev.off()
 
@@ -334,6 +364,9 @@ mbqnBoxplot(mtx = qn.mtx,main = paste("QN"),
             ylim = ylim, xlab = "",las =2,
             irow = c(as.numeric(names(res$nri))), y.intersp = 0.5)
 ```
+![Fig. 14 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_2.png?raw=true)
+
+Fig. 14 
 ``` r
 plot.new()
 
@@ -351,6 +384,9 @@ mbqnBoxplot(mtx = mbqn.mtx,main = "MBQN with QN-feature",
 
 # dev.off()
 ```
+![Fig. 15 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_3.png?raw=true)
+
+Fig. 15 
 ``` r
 # QN of data and balance only NRI/RI features
 plot.new()
@@ -373,6 +409,10 @@ mbqnBoxplot(mtx = mtx.nri,
             main = "QN with RI/NRI balanced",
             cex.axis = 1, cex.lab = .9, cex = .9, y.intersp = 0.5)
 ```
+![Fig. 16 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_4.png?raw=true)
+
+Fig. 16 
+
 ## Documentation
 
 To view the documentation for MBQN, type in R:
