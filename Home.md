@@ -336,8 +336,7 @@ mbqnBoxplot(mtx = qn.mtx,main = paste("QN"),
 ```
 ``` r
 plot.new()
-frame()
-  
+
 # select a qn feature:
 is.full.feature <- which((apply(is.na(mtx),1,sum))==0)[1]
 df <- data.frame(QN.feature = qn.mtx[is.full.feature,])
