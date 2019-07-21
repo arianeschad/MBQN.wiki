@@ -40,7 +40,7 @@ graphical output.
 
 ## Examples
 
-Example 1: Generate a distorted omics-like matrix of log2-transformed
+**Example 1:** Generate a distorted omics-like matrix of log2-transformed
 intensities with missing values and a single rank invariant feature:
 
 ``` r
@@ -92,7 +92,7 @@ mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,
 
 Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical quantile normalization suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
 
-<br /><br />  Example 2: Visualize  the effect of normalization on
+<br /><br />  **Example 2:** Visualize  the effect of normalization on
 rank mixing and rank invariant intensity features by comparing the intensity distribution of unnormalized, quantile and mean/median-balanced quantile normalized data on a matrix where rows represent features, e.g. of protein abundances/intensities, and columns represent samples. 
 
 ``` r
@@ -148,7 +148,7 @@ mbqnBoxplot(mbqn_mtx,
             cex = 1.2,
             ylim = ylim)
 ```
-<br /><br /> Example 3: Apply a two-sided t-test before and after application
+<br /><br /> **Example 3:** Apply a two-sided t-test before and after application
 of different normalizations to a simulated, differentially expressed and
 distorted RI feature. The feature is obtained from a simulated dataset
 where each sample is distorted in mean and scale.
@@ -251,7 +251,7 @@ if (ttest.res$p.value<0.05)
 # print(paste("ttest.mbqndistorted =", ttest.res))
 ```
 
-<br /><br />  Example 4: This example downloads an LFQ
+<br /><br />  **Example 4:** This example downloads an LFQ
 intensity dataset from the PRIDE repository, normalizes the data,
 identifies RI/NRI features, and give graphical output. One can choose
 between four data sets. By default data files are stored in the current
