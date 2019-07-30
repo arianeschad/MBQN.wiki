@@ -72,9 +72,9 @@ Fig. 2 Correctly detected and identified RI feature with a data coverage of 100%
 
 ``` r
 plot.new()
-norm.mtx <- mbqnNRI(x = mtx, FUN = median, verbose = FALSE) # mbqn
+mbqn.mtx <- mbqnNRI(x = mtx, FUN = median, verbose = FALSE) # mbqn
 qn.mtx <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
-mbqnBoxplot(norm.mtx, irow = ri.obj$ip, vals = data.frame(QN = qn.mtx[ri.obj$ip,]), main = "normalized")
+mbqnBoxplot(mbqn.mtx, irow = ri.obj$ip, vals = data.frame(QN = qn.mtx[ri.obj$ip,]), main = "normalized")
 ```
 
 ![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
