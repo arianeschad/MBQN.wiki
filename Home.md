@@ -72,9 +72,9 @@ Fig. 2 Correctly detected and identified RI feature with a data coverage of 100%
 
 ``` r
 plot.new()
-mtx.norm <- mbqnNRI(x = mtx, FUN = median, verbose = FALSE) # mbqn
-mtx.qn <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
-mbqnBoxplot(mtx.norm, irow = ri.obj$ip, vals = data.frame(QN = mtx.qn[ri.obj$ip,]), main = "normalized")
+norm.mtx <- mbqnNRI(x = mtx, FUN = median, verbose = FALSE) # mbqn
+qn.mtx <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
+mbqnBoxplot(norm.mtx, irow = ri.obj$ip, vals = data.frame(QN = qn.mtx[ri.obj$ip,]), main = "normalized")
 ```
 
 ![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
@@ -95,9 +95,9 @@ mtx <- mbqnSimuData("omics.dep")
 Perform QN, median-balanced QN, and QN with median balanced NRI feature.
 
 ``` r
-qn_mtx <- mbqn(mtx,FUN=NULL, verbose = FALSE)
-mbqn_mtx <- mbqn(mtx,FUN = "median", verbose = FALSE)
-qn_nri_mtx <- mbqnNRI(mtx,FUN = "median", low_thr = 0.5, verbose = FALSE)
+qn.mtx <- mbqn(mtx,FUN=NULL, verbose = FALSE)
+mbqn.mtx <- mbqn(mtx,FUN = "median", verbose = FALSE)
+qn.nri.mtx <- mbqnNRI(mtx,FUN = "median", low_thr = 0.5, verbose = FALSE)
 ```
 Check saturation i.e. for rank invariance.
 ``` r
@@ -108,7 +108,7 @@ QN data with NRI features median balanced:
 ``` r
 ylim <- range(mtx, na.rm =TRUE)
 plot.new()
-mbqnBoxplot(qn_nri_mtx, irow = res$ip,
+mbqnBoxplot(qn.nri.mtx, irow = res$ip,
             add.leg = TRUE, main ="QN data with MBQN NRI feature",
             cex.lab = 1.2,
             cex = 1.2,
@@ -133,7 +133,7 @@ Fig. 5
 QN data:
 ``` r
 plot.new()
-mbqnBoxplot(qn_mtx, irow = res$ip,
+mbqnBoxplot(qn.mtx, irow = res$ip,
             add.leg = FALSE, main = "QN data",
             cex.lab = 1.2,
             cex = 1.2,
@@ -146,7 +146,7 @@ Fig. 6
 MBQN data:
 ``` r
 plot.new()
-mbqnBoxplot(mbqn_mtx,
+mbqnBoxplot(mbqn.mtx,
             add.leg = FALSE, main = "MBQN data",
             cex.lab = 1.2,
             cex = 1.2,
@@ -162,22 +162,22 @@ where each sample is distorted in mean and scale.
 
 ``` r
 mtx <- mbqnSimuData("omics.dep", show.fig = FALSE)
-mtx.mod <- mbqnSimuDistortion(mtx, s.mean = 0.05, s.scale = 0.01)
-mtx2 <- mtx.mod
-mtx.mod <- mtx.mod$x.mod
+mod.mtx <- mbqnSimuDistortion(mtx, s.mean = 0.05, s.scale = 0.01)
+mtx2 <- mod.mtx
+mod.mtx <- mod.mtx$x.mod
 
-res <- mbqnGetNRIfeatures(mtx.mod, low_thr = 0.5)
+res <- mbqnGetNRIfeatures(mod.mtx, low_thr = 0.5)
 
 # undistorted feature
 feature1 <- mtx[1,]
 # distorted feature
-feature1mod = mtx.mod[1,]
+feature1mod = mod.mtx[1,]
 # feature after normalization
-qn.feature1 = mbqn(mtx.mod, verbose = FALSE)[1,]
-qn.mtx = mbqn(mtx.mod,verbose = FALSE)
+qn.feature1 = mbqn(mod.mtx, verbose = FALSE)[1,]
+qn.mtx = mbqn(mod.mtx, verbose = FALSE)
 
-mbqn.mtx = mbqn(mtx.mod, FUN = "mean",verbose = FALSE)
-mbqn.feature1 = mbqn(mtx.mod, FUN = "mean",verbose = FALSE)[1,]
+mbqn.mtx = mbqn(mod.mtx, FUN = "mean",verbose = FALSE)
+mbqn.feature1 = mbqn(mod.mtx, FUN = "mean",verbose = FALSE)[1,]
 ```
 Apply t-test:
 ``` r
@@ -194,10 +194,10 @@ ttest.res <- t.test(mbqn.feature1[seq_len(9)], mbqn.feature1[c(10:18)],
 Compare QN, MBQN and original feature.
 ``` r
 plot.new()
-mbqnBoxplot(mtx,ylim = c(25,36),
+mbqnBoxplot(mtx, ylim = c(25,36),
             vals = data.frame(RI = mtx[1,],
                             NRI = mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp= 1.5,
+            y.intersp = 1.5,
             main = "Undistorted data")
 ```
 ![Fig. 8 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_1.png?raw=true)
@@ -205,10 +205,10 @@ mbqnBoxplot(mtx,ylim = c(25,36),
 Fig. 8 
 ``` r
 plot.new()
-mbqnBoxplot(mtx.mod,ylim = c(25,39),
-            vals = data.frame(RI = mtx.mod[1,],
-                    NRI = mtx.mod[as.numeric(names(res$nri)[2]),]),
-            y.intersp= 1.5,
+mbqnBoxplot(mod.mtx, ylim = c(25,39),
+            vals = data.frame(RI = mod.mtx[1,],
+                    NRI = mod.mtx[as.numeric(names(res$nri)[2]),]),
+            y.intersp = 1.5,
             main = "Distorted data")
 ```
 ![Fig. 9 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_2.png?raw=true)
@@ -216,10 +216,10 @@ mbqnBoxplot(mtx.mod,ylim = c(25,39),
 Fig. 9 
 ``` r
 plot.new()
-mbqnBoxplot(qn.mtx,ylim = c(25,36),
+mbqnBoxplot(qn.mtx, ylim = c(25,36),
             vals = data.frame(RI = qn.mtx[1,],
                     NRI = qn.mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp= 1.5,
+            y.intersp = 1.5,
             main = "QN data")
 ```
 ![Fig. 10 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_3.png?raw=true)
@@ -227,10 +227,10 @@ mbqnBoxplot(qn.mtx,ylim = c(25,36),
 Fig. 10 
 ``` r
 plot.new()
-mbqnBoxplot(mbqn.mtx,ylim = c(25,36),
+mbqnBoxplot(mbqn.mtx, ylim = c(25,36),
             vals = data.frame(RI = mbqn.mtx[1,],
                     NRI = mbqn.mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp= 1.5,
+            y.intersp = 1.5,
             main = "MBQN data")
 ```
 ![Fig. 11 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_4.png?raw=true)
@@ -239,7 +239,7 @@ Fig. 11
 ``` r
 plot.new()
 matplot(t(rbind(feature1 = feature1,
-    feature1.mod = (feature1mod-mean(feature1mod))/25+mean(feature1),
+    mod.feature1 = (feature1mod-mean(feature1mod))/25+mean(feature1),
     qn.feature1 = (qn.feature1-mean(qn.feature1))+mean(feature1),
     mbqn.feature1 = (
         mbqn.feature1-mean(mbqn.feature1))+mean(feature1))),
@@ -403,7 +403,7 @@ plot.new()
 is.full.feature <- which((apply(is.na(mtx),1,sum))==0)[1]
 df <- data.frame(QN.feature = qn.mtx[is.full.feature,])
 names(df) <- paste("QN feature", is.full.feature)
-mbqnBoxplot(mtx = mbqn.mtx,main = "MBQN with QN-feature",
+mbqnBoxplot(mtx = mbqn.mtx, main = "MBQN with QN-feature",
             irow = c(as.numeric(names(res$nri)),is.full.feature),
             xlab= "", las =2,
             ylab = "LFQ intensity",
