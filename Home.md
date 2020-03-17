@@ -58,16 +58,6 @@ ri.obj <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
 #> [1] "Maximum frequency of RI/NRI feature(s):  100 %"
 ```
 
-``` r
-plot.new()
-mbqnPlotRI(ri.obj)
-```
-
-![Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_2.png?raw=true)
-
-Fig. 2 Correctly detected and identified RI feature with a data coverage of 100% across samples.
-
-
 <br /> Apply QN with and without balancing the RI feature and compare the intensity features:
 
 ``` r
@@ -104,57 +94,7 @@ Check saturation i.e. for rank invariance.
 res <- mbqnGetNRIfeatures(mtx, low_thr = 0.5)
 # Maximum frequency of RI/NRI feature(s):  100 %
 ```
-QN data with NRI features median balanced:
-``` r
-ylim <- range(mtx, na.rm =TRUE)
-plot.new()
-mbqnBoxplot(qn.nri.mtx, irow = res$ip,
-            add.leg = TRUE, main ="QN data with MBQN NRI feature",
-            cex.lab = 1.2,
-            cex = 1.2,
-            ylim = ylim)
-```
-![Fig. 4 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_1.png?raw=true)
 
-Fig. 4 
-Original data:
-``` r
-plot.new()
-mbqnBoxplot(mtx,
-            add.leg = FALSE, main = "Data",
-            cex.lab = 1.2,
-            cex = 1.2,
-            ylim = ylim)
-```
-![Fig. 5 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_2.png?raw=true)
-
-Fig. 5 
-
-QN data:
-``` r
-plot.new()
-mbqnBoxplot(qn.mtx, irow = res$ip,
-            add.leg = FALSE, main = "QN data",
-            cex.lab = 1.2,
-            cex = 1.2,
-            ylim = ylim)
-```
-![Fig. 6 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_3.png?raw=true)
-
-Fig. 6 
-
-MBQN data:
-``` r
-plot.new()
-mbqnBoxplot(mbqn.mtx,
-            add.leg = FALSE, main = "MBQN data",
-            cex.lab = 1.2,
-            cex = 1.2,
-            ylim = ylim)
-```
-![Fig. 7 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex2_4.png?raw=true)
-
-Fig. 7 
 <br /><br /> **Example 3:** Apply a two-sided t-test before and after application
 of different normalizations to a simulated, differentially expressed and
 distorted RI feature. The feature is obtained from a simulated dataset
@@ -191,49 +131,6 @@ ttest.res1 <- t.test(feature1mod[seq_len(9)], feature1mod[c(10:18)],
 ttest.res <- t.test(mbqn.feature1[seq_len(9)], mbqn.feature1[c(10:18)],
                     var.equal =TRUE)
 ```
-Compare QN, MBQN and original feature.
-``` r
-plot.new()
-mbqnBoxplot(mtx, ylim = c(25,36),
-            vals = data.frame(RI = mtx[1,],
-                            NRI = mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp = 1.5,
-            main = "Undistorted data")
-```
-![Fig. 8 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_1.png?raw=true)
-
-Fig. 8 
-``` r
-plot.new()
-mbqnBoxplot(mod.mtx, ylim = c(25,39),
-            vals = data.frame(RI = mod.mtx[1,],
-                    NRI = mod.mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp = 1.5,
-            main = "Distorted data")
-```
-![Fig. 9 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_2.png?raw=true)
-
-Fig. 9 
-``` r
-plot.new()
-mbqnBoxplot(qn.mtx, ylim = c(25,36),
-            vals = data.frame(RI = qn.mtx[1,],
-                    NRI = qn.mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp = 1.5,
-            main = "QN data")
-```
-![Fig. 10 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_3.png?raw=true)
-
-Fig. 10 
-``` r
-plot.new()
-mbqnBoxplot(mbqn.mtx, ylim = c(25,36),
-            vals = data.frame(RI = mbqn.mtx[1,],
-                    NRI = mbqn.mtx[as.numeric(names(res$nri)[2]),]),
-            y.intersp = 1.5,
-            main = "MBQN data")
-```
-![Fig. 11 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_4.png?raw=true)
 
 Fig. 11 
 ``` r
@@ -359,7 +256,7 @@ res <- mbqnPlotAll(mtx,
 ```
 ![Fig. 13 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_1.png?raw=true)
 
-Fig. 13 
+Fig. 13 Correctly detected and identified RI (100 %RI) and a NRI feature (75 %RI) each with a data coverage of 100% across samples.
 ``` r
 # dev.off()
 
@@ -386,36 +283,8 @@ if(length(ylim)==0) {
   ylim.qn <- c(floor(min(range(qn.mtx, na.rm = TRUE))),ceiling(max(range(mbqn.mtx, na.rm = TRUE))))
 }
 #colnames(qn.mtx) <- colnames(mbqn.mtx) <- ix
-
-plot.new()
-mbqnBoxplot(mtx = qn.mtx,main = paste("QN"),
-            ylab = "LFQ intensity",
-            ylim = ylim, xlab = "",las =2,
-            irow = c(as.numeric(names(res$nri))), y.intersp = 0.5)
 ```
-![Fig. 14 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_2.png?raw=true)
 
-Fig. 14 
-``` r
-plot.new()
-
-# select a qn feature:
-is.full.feature <- which((apply(is.na(mtx),1,sum))==0)[1]
-df <- data.frame(QN.feature = qn.mtx[is.full.feature,])
-names(df) <- paste("QN feature", is.full.feature)
-mbqnBoxplot(mtx = mbqn.mtx, main = "MBQN with QN-feature",
-            irow = c(as.numeric(names(res$nri)),is.full.feature),
-            xlab= "", las =2,
-            ylab = "LFQ intensity",
-            vals = df,
-            ylim = ylim, y.intersp = 0.5)
-
-
-# dev.off()
-```
-![Fig. 15 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_3.png?raw=true)
-
-Fig. 15 
 ``` r
 # QN of data and balance only NRI/RI features
 plot.new()
