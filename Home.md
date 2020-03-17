@@ -67,9 +67,9 @@ qn.mtx <- mbqnNRI(x = mtx, FUN = NULL, verbose = FALSE) # QN
 mbqnBoxplot(mbqn.mtx, irow = ri.obj$ip, vals = data.frame(QN = qn.mtx[ri.obj$ip,]), main = "normalized")
 ```
 
-![Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
+![Fig. 2 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex1_3.png?raw=true)
 
-Fig. 3 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
+Fig. 2 Quantile normalized intensities with balanced and unbalanced normalized RI feature. Classical QN suppresses any intensity variation of the RI feature, while MBQN preserves its variation while reducing systematic batch effects!
 
 <br /><br />  **Example 2:** Visualize  the effect of normalization on
 rank mixing and rank invariant intensity features by comparing the intensity distribution of unnormalized, quantile and mean/median-balanced quantile normalized data on a matrix where rows represent features, e.g. of protein abundances/intensities, and columns represent samples. 
@@ -132,7 +132,6 @@ ttest.res <- t.test(mbqn.feature1[seq_len(9)], mbqn.feature1[c(10:18)],
                     var.equal =TRUE)
 ```
 
-Fig. 11 
 ``` r
 plot.new()
 matplot(t(rbind(feature1 = feature1,
@@ -154,9 +153,9 @@ legend(x = .1, y = 34.6,
             "\np-value (t-test, mbqn) =", round(ttest.res$p.value,4)),
         bty = "n", x.intersp = 0)
 ```
-![Fig. 12 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_5.png?raw=true)
+![Fig. 3 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex3_5.png?raw=true)
 
-Fig. 12 
+Fig. 3 
 ``` r
 if (ttest.res$p.value<0.05)
     message("H0 (=equal mean) is rejected!")
@@ -254,9 +253,9 @@ res <- mbqnPlotAll(mtx,
                    axis.cex = 0.5,
                    y.intersp= 0.5)
 ```
-![Fig. 13 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_1.png?raw=true)
+![Fig. 4 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_1.png?raw=true)
 
-Fig. 13 Correctly detected and identified RI (100 %RI) and a NRI feature (75 %RI) each with a data coverage of 100% across samples.
+Fig. 4 Correctly detected and identified RI (100 %RI) and a NRI feature (75 %RI) each with a data coverage of 100% across samples.
 ``` r
 # dev.off()
 
@@ -307,9 +306,9 @@ mbqnBoxplot(mtx = mtx.nri,
             main = "QN with RI/NRI balanced",
             cex.axis = 1, cex.lab = .9, cex = .9, y.intersp = 0.5)
 ```
-![Fig. 16 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_4.png?raw=true)
+![Fig. 5 ](https://github.com/kreutz-lab/MBQN_figures/blob/master/Ex4_4.png?raw=true)
 
-Fig. 16 
+Fig. 5 
 
 ## Documentation
 
